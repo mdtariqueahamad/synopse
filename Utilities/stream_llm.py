@@ -27,6 +27,7 @@ def stream_resp(messages):
             tools = TOOLS
         )
 
+        print("Assistant:", end="", flush = True)
         for chunks in stream:
 
             delta = chunks.choices[0].delta
@@ -53,6 +54,8 @@ def stream_resp(messages):
     except KeyboardInterrupt:
         print("\nStopped.")
 
-    call = [calls[i] for i in sorted(calls)]   
+    call = [calls[i] for i in sorted(calls)]
+
+    print()
 
     return content or None, call or None
